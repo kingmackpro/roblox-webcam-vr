@@ -3,12 +3,6 @@
   "version-string": "0.1.0",
   "dependencies": [
     "openxr-loader",
-    {
-      "name": "opencv4",
-      "features": [
-        "highgui",
-        "videoio"
-      ]
-    }
+    "opencv4"
   ]
 }
