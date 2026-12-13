@@ -4,16 +4,29 @@ A desktop VR experiment targeting Roblox PC and Jujutsu Shenanigans, using webca
 
 The goal is to expose a simulated OpenXR headset and controllers to Roblox, then drive them from the existing [cam-screen-vr](https://github.com/kingmackpro/cam-screen-vr) tracking project.
 
-## Status: Milestone 0 — project setup
+## Current milestone: native OpenXR probe
+
+Unity is not part of the required workflow. The first native C++ application is `openxr_probe`.
+
+It checks:
+- Which OpenXR runtime is active and can create an instance.
+- Whether the runtime advertises `XR_EXT_hand_tracking`.
+- Whether the runtime returns a head-mounted-display system.
+
+See [docs/native-openxr-probe.md](docs/native-openxr-probe.md) for build instructions.
+
+This probe is diagnostic only. It does not create a graphics session, emulate controllers, or connect to Roblox yet.
+
+## Roadmap
 
 - [x] Repository initialized.
-- [ ] Verify a Windows desktop OpenXR simulator can expose an HMD and controllers.
+- [x] Add a native C++ OpenXR runtime/HMD probe.
+- [ ] Build and run the probe on the target Windows machine.
 - [ ] Verify Roblox PC detects the simulated HMD.
 - [ ] Verify Jujutsu Shenanigans enters its VR mode.
+- [ ] Create a native OpenXR session and inspect view tracking.
 - [ ] Connect webcam head tracking.
 - [ ] Connect hand tracking and controller inputs.
-
-This repository does not yet emulate a headset or inject tracking into Roblox.
 
 ## Initial target machine
 
@@ -30,8 +43,8 @@ cam-screen-vr (webcam tracking)
           | local tracking stream
           v
 roblox-webcam-vr
-  |-- runtime discovery and diagnostics
-  |-- webcam-to-OpenXR pose adapter
+  |-- native OpenXR client
+  |-- webcam-to-pose adapter
   |-- virtual controller mapping
   |-- calibration and preview
           |
@@ -46,7 +59,11 @@ Prefer a maintained simulator with documented simulated HMD/controller support o
 
 ## Development setup
 
-Use Python 3.12:
+Requirements: Visual Studio 2022 C++ build tools, CMake, Git, and vcpkg.
+
+Build the native OpenXR probe using the commands in [docs/native-openxr-probe.md](docs/native-openxr-probe.md).
+
+The existing Python tracking tools can be installed separately with Python 3.12:
 
 ```powershell
 py -3.12 -m venv .venv
