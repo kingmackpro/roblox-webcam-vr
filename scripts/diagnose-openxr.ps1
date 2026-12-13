@@ -1,14 +1,15 @@
-# Read-only OpenXR runtime registry diagnostic.
+# Read-only OpenXR 1.x active-runtime diagnostic.
 # This script does not install, activate, or modify an OpenXR runtime.
+# The active runtime is stored under the versioned \OpenXR\1 key.
 
 $ErrorActionPreference = "Continue"
 
 $registryPaths = @(
-    "HKLM:\SOFTWARE\Khronos\OpenXR",
-    "HKLM:\SOFTWARE\WOW6432Node\Khronos\OpenXR"
+    "HKLM:\SOFTWARE\Khronos\OpenXR\1",
+    "HKLM:\WOW6432Node\SOFTWARE\Khronos\OpenXR\1"
 )
 
-Write-Host "=== OpenXR runtime registry ==="
+Write-Host "=== OpenXR 1.x active runtime ==="
 
 foreach ($path in $registryPaths) {
     Write-Host ""
