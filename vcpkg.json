@@ -1,5 +1,14 @@
 {
   "name": "roblox-webcam-vr",
   "version-string": "0.1.0",
-  "dependencies": ["openxr-loader"]
+  "dependencies": [
+    "openxr-loader",
+    {
+      "name": "opencv4",
+      "features": [
+        "highgui",
+        "videoio"
+      ]
+    }
+  ]
 }
