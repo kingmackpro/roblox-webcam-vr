@@ -15,6 +15,8 @@ It checks:
 
 See [docs/native-openxr-probe.md](docs/native-openxr-probe.md) for build instructions.
 
+The vcpkg registry is pinned in `vcpkg-configuration.json` to avoid a known incompatibility between the bundled Visual Studio vcpkg executable and newer port scripts. Do not update that baseline until the toolchain is upgraded and tested.
+
 This probe is diagnostic only. It does not create a graphics session, emulate controllers, or connect to Roblox yet.
 
 ## Roadmap
