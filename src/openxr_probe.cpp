@@ -1,10 +1,12 @@
 #include <openxr/openxr.h>
 
 #include <conio.h>
+#include <chrono>
 #include <cstring>
 #include <iomanip>
 #include <iostream>
 #include <string>
+#include <thread>
 #include <vector>
 
 namespace {
@@ -226,6 +228,7 @@ int main() {
         }
 
         if (!session_running) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(2));
             continue;
         }
 
@@ -259,13 +262,6 @@ int main() {
             result = xrLocateViews(session, &view_info, &view_state,
                                    view_count, &view_count, views.data());
         }
-
-        XrFrameEndInfo end_info{XR_TYPE_FRAME_END_INFO};
-        end_info.displayTime = frame_state.predictedDisplayTime;
-        end_info.environmentBlendMode = XR_ENVIRONMENT_BLEND_MODE_OPAQUE;
-        end_info.layerCount = 0;
-        end_info.layers = nullptr;
-        const XrResult end_result = xrEndFrame(session, &end_info);
 
         if (XR_FAILED(result)) {
             print_result("xrLocateViews", result);
@@ -308,6 +304,13 @@ int main() {
         };
         update_hand(left, "Left");
         update_hand(right, "Right");
+
+        XrFrameEndInfo end_info{XR_TYPE_FRAME_END_INFO};
+        end_info.displayTime = frame_state.predictedDisplayTime;
+        end_info.environmentBlendMode = XR_ENVIRONMENT_BLEND_MODE_OPAQUE;
+        end_info.layerCount = 0;
+        end_info.layers = nullptr;
+        const XrResult end_result = xrEndFrame(session, &end_info);
 
         if (XR_FAILED(end_result)) {
             print_result("xrEndFrame", end_result);
