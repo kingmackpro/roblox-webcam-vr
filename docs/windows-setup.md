@@ -19,7 +19,14 @@ Run:
 powershell -ExecutionPolicy Bypass -File .\scripts\diagnose-openxr.ps1
 ```
 
-The script reads the OpenXR runtime registry selection and checks whether its manifest exists. It does not change the active runtime.
+For OpenXR 1.x, Windows stores the active runtime value under:
+
+- 64-bit: `HKLM\SOFTWARE\Khronos\OpenXR\1`
+- 32-bit applications on 64-bit Windows: `HKLM\WOW6432Node\SOFTWARE\Khronos\OpenXR\1`
+
+The value is named `ActiveRuntime` and points to a runtime JSON manifest. The diagnostic script checks these versioned keys and whether the referenced manifest exists. It does not change the active runtime.
+
+**Diagnostic correction:** the first version of this script checked the unversioned parent keys, so its earlier “key not found” output did not establish that no runtime was configured. Use the corrected script before drawing that conclusion.
 
 ## 2. Check camera availability
 
@@ -47,4 +54,4 @@ Do not assume a SteamVR simulated device is automatically visible to every OpenX
 
 ## 5. Share back
 
-Send the OpenXR diagnostic output and camera check. Do not share account tokens, cookies, or credentials.
+Send the corrected OpenXR diagnostic output and camera check. Do not share account tokens, cookies, or credentials.
