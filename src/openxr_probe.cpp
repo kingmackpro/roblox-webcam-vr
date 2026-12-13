@@ -165,7 +165,7 @@ int main() {
                                      destroy_tracker, locate_joints)) {
         for (HandState* hand : {&left, &right}) {
             hand->joints.resize(XR_HAND_JOINT_COUNT_EXT,
-                                {XR_TYPE_HAND_JOINT_LOCATION_EXT});
+                                {XR_TYPE_HAND_JOINT_LOCATIONS_EXT});
             hand->locations.jointCount =
                 static_cast<uint32_t>(hand->joints.size());
             hand->locations.jointLocations = hand->joints.data();
