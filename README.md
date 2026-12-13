@@ -4,12 +4,12 @@ A desktop VR experiment targeting Roblox PC and Jujutsu Shenanigans, using webca
 
 The goal is to expose a simulated OpenXR headset and controllers to Roblox, then drive them from the existing [cam-screen-vr](https://github.com/kingmackpro/cam-screen-vr) tracking project.
 
-## Current milestone: native OpenXR tracking session
+## Current milestone: native webcam preview
 
-Unity is not part of the required workflow. The native C++ application now attempts a headless OpenXR session.
+Unity is not part of the required workflow. A native OpenCV preview now opens the HP webcam and displays live frames with resolution/FPS. This confirms camera capture only; pose tracking is the next step.
 
 It:
-- Detects the active OpenXR runtime and HMD system.
+- Opens a selected Windows camera and displays a live preview.\n- Reports camera resolution and approximate FPS.\n- Detects the active OpenXR runtime and HMD system.
 - Enables `XR_MND_headless` for a no-graphics tracking session.
 - Enables `XR_EXT_hand_tracking` when advertised.
 - Reads stereo view poses each frame and reports head position.
@@ -26,7 +26,7 @@ This is a tracking diagnostic, not yet a rendered VR application. It does not em
 - [x] Native C++ OpenXR runtime/HMD probe.
 - [x] Confirm Meta XR Simulator advertises HMD and hand tracking.
 - [ ] Create and run a persistent OpenXR session.
-- [ ] Verify live head and hand joint tracking.
+- [ ] Verify live head and hand joint tracking.\n- [ ] Convert webcam face/hand observations into pose data.
 - [ ] Verify Roblox PC detects the simulated HMD.
 - [ ] Verify Jujutsu Shenanigans enters its VR mode.
 - [ ] Connect webcam head tracking.
