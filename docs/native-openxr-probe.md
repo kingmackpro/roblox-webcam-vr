@@ -1,6 +1,6 @@
 # Native OpenXR tracking session
 
-The native application now attempts a headless OpenXR session using `XR_MND_headless`, allowing tracking tests without a graphics API or Unity.
+The repository now includes two native Windows tools: an OpenCV webcam preview and a headless OpenXR tracking diagnostic. The webcam preview is the first camera milestone; it does not yet convert camera images into tracking poses.
 
 It:
 1. Enables `XR_MND_headless` and, when advertised, `XR_EXT_hand_tracking`.
